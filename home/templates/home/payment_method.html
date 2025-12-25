@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block cart %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Chọn phương thức thanh toán</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Form tiền mặt giữ nguyên -->
+                    <form method="post" action="{% url 'home:payment_cash' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="order_id" value="{{ order_id }}">
+                        <input type="hidden" name="amount" value="{{ amount }}">
+                        <input type="hidden" name="order_desc" value="{{ order_desc }}">
+                        <button type="submit" class="btn btn-success btn-block btn-lg mb-3">
+                            <i class="fas fa-money-bill-wave"></i> Thanh toán tiền mặt
+                        </button>
+                    </form>
+
+                    <!-- Form chuyển khoản - SỬA THÀNH AJAX -->
+                    <button id="bank-transfer-btn" class="btn btn-primary btn-block btn-lg">
+                        <i class="fas fa-credit-card"></i> Thanh toán chuyển khoản (VietQR)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Div hiển thị thông tin chuyển khoản (ẩn mặc định) -->
+            <div id="bank-info" class="card mt-4" style="display: none;">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="text-center mb-0">Thông tin chuyển khoản</h4>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <img id="qr-code" src="" alt="QR Code" class="img-fluid" style="max-width: 300px;">
+                    </div>
+                    <div class="bank-details">
+                        <p><strong>Ngân hàng:</strong> <span id="bank-name"></span></p>
+                        <p><strong>Số tài khoản:</strong> <span id="account-number"></span></p>
+                        <p><strong>Chủ tài khoản:</strong> <span id="account-name"></span></p>
+                        <p><strong>Số tiền:</strong> <span id="amount-display"></span> VND</p>
+                        <p><strong>Nội dung:</strong> <span id="content"></span></p>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle"></i> Quét mã QR hoặc chuyển khoản theo thông tin trên
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('#bank-transfer-btn').click(function() {
+        // Hiển thị loading
+        $(this).html('<i class="fas fa-spinner fa-spin"></i> Đang tạo mã QR...').prop('disabled', true);
+
+        $.ajax({
+            url: '{% url "home:payment_bank" %}',
+            method: 'POST',
+            data: {
+                order_id: '{{ order_id }}',
+                amount: '{{ amount }}',
+                order_desc: '{{ order_desc }}',
+                csrfmiddlewaretoken: '{{ csrf_token }}'
+            },
+            success: function(response) {
+                // Hiển thị thông tin
+                $('#qr-code').attr('src', response.qr_code);
+                $('#bank-name').text(response.bank_name);
+                $('#account-number').text(response.account_number);
+                $('#account-name').text(response.account_name);
+                $('#amount-display').text(response.amount.toLocaleString());
+                $('#content').text(response.content);
+                
+                // Hiển thị card thông tin
+                $('#bank-info').slideDown();
+                
+                // Ẩn nút
+                $('#bank-transfer-btn').hide();
+                
+                // Scroll xuống
+                $('html, body').animate({
+                    scrollTop: $('#bank-info').offset().top - 100
+                }, 500);
+            },
+            error: function(xhr) {
+                alert('Có lỗi xảy ra: ' + (xhr.responseJSON?.error || 'Vui lòng thử lại'));
+                $('#bank-transfer-btn').html('<i class="fas fa-credit-card"></i> Thanh toán chuyển khoản (VietQR)').prop('disabled', false);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock cart %}
+
+{% block offerSection %}
+{% endblock offerSection %}
+
+{% block aboutSection %}
+{% endblock aboutSection %}
+
+{% block bookSection %}
+{% endblock bookSection %}
+
+{% block clientSection %}
+{% endblock clientSection %}

@@ -1,0 +1,84 @@
+{% load static %}
+{% load cart_template_tags %}
+<!-- header section -->
+<div class="hero_area">
+    <div class="bg-box">
+        <img src="{% static 'images/hero-bg.jpg' %}" alt="">
+    </div>
+    <!-- header section strats -->
+    <header class="header_section">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg custom_nav-container ">
+                <a class="navbar-brand" href="{% url 'home:home' %}">
+                    <span>
+                        Feane
+                    </span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class=""> </span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav  mx-auto ">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="{% url 'home:home' %}">Home <span
+                                    class="sr-only">(current)</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home:menu' %}">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home:about' %}">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home:order-history' %}">Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home:book-table' %}">Book Table</a>
+                        </li>
+                    </ul>
+                    <div class="user_option">
+                        <a id="voice-search" style="background: white; width: 25px; height: 25px; text-align: center; border-radius: 100%;">
+                            <i class="fa fa-microphone"></i>
+                        </a>
+                        <form class="form-inline" id="search-form">
+                            <input type="text" class="form-control search" placeholder="Search" id="search-input">
+                            <button class="btn  my-2 my-sm-0 nav_search-btn" type="submit">
+                                <i class="fa fa-search" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                        {% if request.user.is_authenticated %}
+                        <div class="dropdown">
+                            <a href="#" class="user_link dropdown-toggle" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-user" aria-hidden="true"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
+                                <a class="dropdown-item" href="{% url 'home:get-profile-user' %}">Profile</a>
+                                <a class="dropdown-item" href="{% url 'home:order-history' %}">Order</a>
+                                <a class="dropdown-item" href="{% url 'home:logout' %}">Log out</a>
+                            </div>
+                        </div>
+
+                        {% else %}
+                        <a href="{% url 'home:login' %}" class="user_link">
+                            <i class="fa fa-user" aria-hidden="true"></i>
+                        </a>
+                        {% endif %}
+                        <a class="text-reset me-3" id="cart-icon" href="{% url 'home:cart-summary' %}">
+                            <i class="fas fa-shopping-cart" style="color: white;"></i>
+                            <span class="badge rounded-pill badge-notification bg-danger" id="cart-item-count"
+                                style="background-color: #ffbe33!important;">{{ request|cart_item_count }}</span>
+                        </a>
+                        <a href="{% url 'home:menu' %}" class="order_online">
+                            Order Online
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- end header section -->
+     </div>

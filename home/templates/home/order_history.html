@@ -1,0 +1,113 @@
+{% extends 'home/base_account.html' %}
+{% load static %}
+{% load cart_template_tags %}
+
+{% block content %}
+<section class="h-100 h-custom" style="background-color: #eee; margin-top: 50px">
+    <div class="container py-5">
+        <div class="card">
+            <div class="card-body p-4">
+
+                <h3 class="mb-4">Lịch sử đơn hàng</h3>
+                <p class="text-muted">
+                    Bạn có <b>{{ orders|length }}</b> đơn hàng
+                </p>
+
+                <hr>
+
+                <div class="row font-weight-bold mb-2">
+                    <div class="col-md-2">Mã đơn</div>
+                    <div class="col-md-3">Trạng thái</div>
+                    <div class="col-md-2">Ngày đặt</div>
+                    <div class="col-md-2">Tổng tiền</div>
+                    <div class="col-md-3">Thao tác</div>
+                </div>
+
+                {% for order in orders %}
+                <div class="row align-items-center mb-3 p-3 border rounded">
+
+                    <!-- MÃ ĐƠN -->
+                    <div class="col-md-2">
+                        <b>{{ order.order_number }}</b>
+                    </div>
+
+                    <!-- TRẠNG THÁI -->
+                    <div class="col-md-3">
+                        {% if request.user.is_staff or request.user.is_superuser %}
+                        <!-- ADMIN -->
+                        <form method="post" action="{% url 'home:update-order-status' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="order_id" value="{{ order.id }}">
+                            <select name="status" class="form-control" onchange="this.form.submit()">
+
+                                <option value="placed" {% if order.status == "placed" %}selected{% endif %}>
+                                    Đã đặt
+                                </option>
+                                <option value="confirmed" {% if order.status == "confirmed" %}selected{% endif %}>
+                                    Đã xác nhận
+                                </option>
+                                <option value="shipping" {% if order.status == "shipping" %}selected{% endif %}>
+                                    Đang giao
+                                </option>
+                                <option value="delivered" {% if order.status == "delivered" %}selected{% endif %}>
+                                    Đã giao
+                                </option>
+
+                                {% if order.status == "placed" or order.status == "confirmed" %}
+                                <option value="cancelled">
+                                    Đã hủy
+                                </option>
+                                {% endif %}
+                            </select>
+                        </form>
+
+                        {% else %}
+                        <!-- USER -->
+                        <span class="badge badge-info">
+                            {{ order.get_status_display }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- NGÀY ĐẶT -->
+                    <div class="col-md-2">
+                        {{ order.placed_order_at|date:"d/m/Y H:i" }}
+                    </div>
+
+                    <!-- TỔNG TIỀN -->
+                    <div class="col-md-2">
+                        <b>{{ order.get_total|floatformat:0 }} đ</b>
+                    </div>
+
+                    <!-- THAO TÁC -->
+                    <div class="col-md-3">
+
+                        <a href="{% url 'home:order-detail' order.id %}"
+                           class="btn btn-primary btn-sm">
+                            Chi tiết
+                        </a>
+
+                        {% if not request.user.is_staff and not request.user.is_superuser %}
+                            {% if order.status == "placed" or order.status == "confirmed" %}
+                            <form method="post"
+                                  action="{% url 'home:cancel-order' order.id %}"
+                                  style="display:inline;">
+                                {% csrf_token %}
+                                <button class="btn btn-danger btn-sm">
+                                    Hủy đơn
+                                </button>
+                            </form>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+
+                </div>
+                {% empty %}
+                <p>Bạn chưa có đơn hàng nào.</p>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

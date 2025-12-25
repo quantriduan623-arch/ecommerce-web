@@ -1,0 +1,52 @@
+﻿title,price,category,slug,description,image,discount
+Classic Beef Burger,99000,Burger,classic-beef-burger,Burger bò cổ điển với phô mai cheddar và rau tươi,burger1.jpg,10
+Cheese Lover Burger,109000,Burger,cheese-lover-burger,Burger phô mai tan chảy và nước sốt đặc biệt,burger2.jpg,5
+Double BBQ Burger,119000,Burger,double-bbq-burger,Burger hai lớp thịt bò với sốt BBQ đậm vị,burger3.jpg,8
+Spicy Chicken Burger,99000,Burger,spicy-chicken-burger,Burger gà cay giòn tan cùng rau xà lách tươi,burger4.jpg,12
+Bacon Deluxe Burger,115000,Burger,bacon-deluxe-burger,Burger thịt bò với bacon giòn và sốt tiêu đen,burger5.jpg,10
+Veggie Burger,89000,Burger,veggie-burger,Burger chay với rau củ và phô mai,burger6.jpg,7
+Egg & Cheese Burger,95000,Burger,egg-cheese-burger,"Burger trứng chiên, phô mai và thịt nguội",burger7.jpg,5
+Teriyaki Chicken Burger,109000,Burger,teriyaki-chicken-burger,Burger gà sốt teriyaki ngọt nhẹ kiểu Nhật,burger8.jpg,6
+Smoky Beef Burger,119000,Burger,smoky-beef-burger,Burger thịt bò xông khói đậm đà,burger9.jpg,9
+Crispy Fish Burger,105000,Burger,crispy-fish-burger,Burger cá chiên giòn với sốt tartar,burger10.jpg,5
+Margherita Pizza,129000,Pizza,margherita-pizza,Pizza truyền thống với phô mai mozzarella và cà chua,pizza1.jpg,10
+Pepperoni Pizza,139000,Pizza,pepperoni-pizza,Pizza xúc xích cay với phô mai tan chảy,pizza2.jpg,5
+Hawaiian Pizza,135000,Pizza,hawaiian-pizza,"Pizza với dứa, thịt nguội và phô mai",pizza3.jpg,8
+Seafood Pizza,159000,Pizza,seafood-pizza,"Pizza hải sản với mực, tôm và sốt kem",pizza4.jpg,10
+Vegetable Pizza,119000,Pizza,vegetable-pizza,Pizza rau củ và phô mai mozzarella,pizza5.jpg,7
+BBQ Chicken Pizza,145000,Pizza,bbq-chicken-pizza,Pizza gà nướng sốt BBQ thơm ngon,pizza6.jpg,9
+Cheese Burst Pizza,155000,Pizza,cheese-burst-pizza,"Pizza phô mai chảy đậm đặc,phô mai bên trong vỏ",pizza7.jpg,6
+Meat Lover Pizza,165000,Pizza,meat-lover-pizza,"Pizza với các loại thịt bò, heo, xúc xích",pizza8.jpg,11
+Shrimp & Bacon Pizza,159000,Pizza,shrimp-bacon-pizza,Pizza tôm và bacon giòn,pizza9.jpg,5
+Truffle Mushroom Pizza,175000,Pizza,truffle-mushroom-pizza,"Pizza nấm truffle cao cấp,phô mai thơm béo",pizza10.jpg,15
+Classic Milk Tea,39000,milk tea,classic-milk-tea,Trà sữa truyền thống béo ngậy với hương sữa tươi,milktea1.jpg,8
+Brown Sugar Milk Tea,39000,milk tea,brown-sugar-milk-tea,Trà sữa đường nâu đậm vị kết hợp trân châu dai,milktea2.jpg,6
+Cheese Cream Milk Tea,49000,milk tea,cheese-cream-milk-tea,Trà sữa kem phô mai mặn nhẹ béo thơm,milktea3.jpg,5
+Sea Salt Milk Tea,40000,milk tea,sea-salt-milk-tea,Trà sữa muối biển cân bằng vị ngọt béo,milktea4.jpg,9
+Matcha Milk Tea,45000,milk tea,matcha-milk-tea,Trà sữa matcha thanh mát với vị trà xanh tự nhiên,milktea5.jpg,7
+Caramel Milk Tea,49000,milk tea,caramel-milk-tea,Trà sữa caramel ngọt dịu béo nhẹ,milktea6.jpg,5
+Honey Pearl Milk Tea,45000,milk tea,honey-pearl-milk-tea,Trà sữa trân châu mật ong thơm ngọt,milktea7.jpg,10
+Fruit Milk Tea,45000,milk tea,fruit-milk-tea,Trà sữa trái cây thanh mát dễ uống,milktea8.jpg,4
+Signature Milk Tea,45000,milk tea,signature-milk-tea,Trà sữa đặc trưng với full topping cao cấp,milktea9.jpg,6
+French Fries,55000,Fries,french-fries,Khoai tây chiên giòn rụm,fries1.jpg,9
+Cheese Fries,65000,Fries,cheese-fries,Khoai tây chiên phủ phô mai tan chảy,fries2.jpg,5
+Chili Fries,69000,Fries,chili-fries,Khoai tây chiên kèm thịt bò bằm sốt cay,fries3.jpg,8
+Garlic Fries,60000,Fries,garlic-fries,Khoai tây chiên tỏi bơ thơm phức,fries4.jpg,4
+Sweet Potato Fries,65000,Fries,sweet-potato-fries,Khoai lang chiên ngọt nhẹ,fries5.jpg,7
+Truffle Fries,89000,Fries,truffle-fries,Khoai tây chiên nấm truffle hảo hạng,fries6.jpg,10
+BBQ Fries,70000,Fries,bbq-fries,Khoai tây chiên phủ sốt BBQ,fries7.jpg,5
+Spicy Fries,68000,Fries,spicy-fries,"Khoai tây chiên phủ bột cay,mang vị đậm đà",fries8.jpg,6
+Bacon Cheese Fries,79000,Fries,bacon-cheese-fries,Khoai tây chiên với bacon và phô mai cheddar,fries9.jpg,9
+Parmesan Fries,72000,Fries,parmesan-fries,Khoai tây chiên rắc phô mai parmesan,fries10.jpg,5
+Crispy Chicken Wings,99000,Fast Food,crispy-chicken-wings,Cánh gà chiên giòn phủ sốt cay,wing1.jpg,8
+Onion Rings,65000,Fast Food,onion-rings,"Hành tây chiên giòn,ăn kèm sốt mayonnaise",wing2.jpg,5
+Popcorn Chicken,69000,Fast Food,popcorn-chicken,"Miếng gà chiên giòn hạt nhỏ,xốt chua ngọt",wing3.jpg,10
+Fried Calamari,95000,Fast Food,fried-calamari,Mực chiên giòn với sốt tartar,wing4.jpg,7
+Fish & Chips,119000,Fast Food,fish-and-chips,Cá chiên giòn ăn kèm khoai tây và nước sốt,wing5.jpg,6
+Grilled Sausages,89000,Fast Food,grilled-sausages,Xúc xích nướng than thơm ngon,wing6.jpg,8
+Mozzarella Sticks,79000,Fast Food,mozzarella-sticks,Phô mai que chiên giòn tan chảy bên trong,wing7.jpg,9
+Fried Shrimp Basket,105000,Fast Food,fried-shrimp-basket,Tôm chiên giòn kèm nước chấm cocktail,wing8.jpg,10
+Chicken Nuggets,85000,Fast Food,chicken-nuggets,Miếng gà chiên giòn trẻ em yêu thích,wing9.jpg,5
+Crispy Tofu Bites,75000,Fast Food,crispy-tofu-bites,Đậu hũ chiên giòn chay kèm sốt cay nhẹ,wing10.jpg,4
+
+#python manage.py import_items

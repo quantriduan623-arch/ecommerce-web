@@ -1,0 +1,78 @@
+{% load static %}
+{% load cart_template_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+    <title>Feane</title>
+
+    <link rel="shortcut icon" href="{% static 'images/favicon.png' %}" type="">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+
+    {% block scripts %}{% endblock %}
+</head>
+
+<body>
+
+<!-- HEADER -->
+{% include "home/navbar.html" %}
+
+<!-- MAIN CONTENT -->
+<main class="container" style="min-height: 70vh; margin-top: 40px;">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer_section">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-4 footer-col">
+                <h4>Contact Us</h4>
+                <p>
+                    <i class="fa fa-map-marker"></i> Location<br>
+                    <i class="fa fa-phone"></i> (0274) 222 0372<br>
+                    <i class="fa fa-envelope"></i> info@eiu.edu.vn
+                </p>
+            </div>
+
+            <div class="col-md-4 footer-col text-center">
+                <a href="#" class="footer-logo">Feane</a>
+                <p>Celebrating Flavorful Moments</p>
+            </div>
+
+            <div class="col-md-4 footer-col">
+                <h4>Opening Hours</h4>
+                <p>Everyday</p>
+                <p>10.00 Am - 10.00 Pm</p>
+            </div>
+
+        </div>
+
+        <div class="footer-info text-center mt-3">
+            <p>&copy; <span id="displayYear"></span> Feane</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+
+<script>
+    document.getElementById("displayYear").innerHTML = new Date().getFullYear();
+</script>
+
+</body>
+</html>

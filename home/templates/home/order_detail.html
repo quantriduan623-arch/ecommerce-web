@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% load static %}
+{% load cart_template_tags %}
+
+{% block scripts %}
+    <link rel="stylesheet" href="{% static "css/billing.css" %}">
+    <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+            integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+    </script>
+    <script src="{% static 'js/bootstrap.js' %}"></script>
+    <script>
+    $(document).ready(function(){
+        $('.dropdown-toggle').dropdown();
+    });
+    </script>
+{% endblock scripts %}
+
+{% block headerSection %}
+<!-- header section strats -->
+<header class="header_section">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+            <a class="navbar-brand" href="{% url 'home:home' %}">
+                <span>
+                    Feane
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class=""> </span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav  mx-auto ">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home:home' %}">Home <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home:menu' %}">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home:about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home:book-table' %}">Book Table</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="{% url 'home:order-history' %}">Order</a>
+                    </li>
+                </ul>
+                <div class="user_option">
+                    <form class="form-inline" id="search-form">
+                        <input type="text" class="form-control search" placeholder="Search" id="search-input">
+                        <button class="btn  my-2 my-sm-0 nav_search-btn" type="submit">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                    {% if request.user.is_authenticated %}
+                    <div class="dropdown">
+                        <a href="#" class="user_link dropdown-toggle" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fa fa-user" aria-hidden="true"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
+                            <a class="dropdown-item" href="{% url 'home:get-profile-user' %}">Profile</a>
+                            <a class="dropdown-item" href="{% url 'home:order-history' %}">Order</a>
+                            <a class="dropdown-item" href="{% url 'home:logout' %}">Log out</a>
+                        </div>
+                    </div>
+
+                    {% else %}
+                    <a href="{% url 'home:login' %}" class="user_link">
+                        <i class="fa fa-user" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+                    <a class="text-reset me-3" id="cart-icon" href="{% url 'home:cart-summary' %}">
+                        <i class="fas fa-shopping-cart" style="color: white;"></i>
+                        <span class="badge rounded-pill badge-notification bg-danger" id="cart-item-count"
+                            style="background-color: #ffbe33!important;">{{ request|cart_item_count }}</span>
+                    </a>
+                    <a href="{% url 'home:menu' %}" class="order_online">
+                        Order Online
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<!-- end header section -->
+{% endblock headerSection %}
+
+{% block cart %}
+    <!-- Order Detail section -->
+    <section class="h-100 h-custom" style="background-color: #eee; margin-top: 50px">
+        <div class="container py-5 h-100">
+            <div class="row justify-content-center align-items-center h-100">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h5 class="mb-3"><a href="{% url 'home:order-history' %}" class="text-body" style="font-weight: 600"><i
+                                            class="fas fa-long-arrow-alt-left me-2"
+                                            style="margin-right: 10px"></i>Quay lại lịch sử đơn hàng</a>
+                                    </h5>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <div>
+                                            <h4 class="mb-1">Chi tiết đơn hàng {{ order.order_number }}</h4>
+                                            <p class="mb-0">Ngày đặt: {{ order.placed_order_at|date:"d/m/Y H:i" }}</p>
+                                            <p class="mb-0">Trạng thái: 
+                                                <span class="status-span"
+                                                      {% if order.status == 'placed' %}
+                                                      style="background-color: #ffc107;" {% elif order.status == 'confirmed' %}
+                                                      style="background-color: #17a2b8;" {% elif order.status == 'shipping' %}
+                                                      style="background-color: #fd7e14;" {% elif order.status == 'delivered' %}
+                                                      style="background-color: #28a745;" {% elif order.status == 'cancelled' %}
+                                                      style="background-color: #dc3545;" {% endif %}>
+                                                    {{ order.get_status_display }}
+                                                </span>
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <h5>Tổng tiền: <b>{{ order.get_total|floatformat:0 }} vnđ</b></h5>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h6><b>Địa chỉ giao hàng:</b></h6>
+                                        <p>{{ order.address|default:"Chưa cập nhật" }}</p>
+                                    </div>
+
+                                    <h6 class="mb-3"><b>Danh sách sản phẩm:</b></h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>Hình ảnh</th>
+                                                    <th>Tên sản phẩm</th>
+                                                    <th>Số lượng</th>
+                                                    <th>Giá</th>
+                                                    <th>Tổng</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for item in order.items.all %}
+                                                    <tr>
+                                                        <td>
+                                                            {% if item.img %}
+                                                                <img src="{{ item.img }}" alt="{{ item.title }}" style="width: 50px; height: 50px; object-fit: cover;">
+                                                            {% else %}
+                                                                <span>Không có ảnh</span>
+                                                            {% endif %}
+                                                        </td>
+                                                        <td>{{ item.title }}</td>
+                                                        <td>{{ item.quantity }}</td>
+                                                        <td>{{ item.price_each|floatformat:0 }} vnđ</td>
+                                                        <td>{{ item.get_final_price|floatformat:0 }} vnđ</td>
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="4" class="text-right"><strong>Tổng cộng:</strong></td>
+                                                    <td><strong>{{ order.get_total|floatformat:0 }} vnđ</strong></td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+
+                                    {% if order.status == 'placed' %}
+                                        <div class="alert alert-warning mt-4">
+                                            <i class="fas fa-info-circle"></i> Đơn hàng đang chờ xác nhận.
+                                        </div>
+                                    {% elif order.status == 'confirmed' %}
+                                        <div class="alert alert-info mt-4">
+                                            <i class="fas fa-check-circle"></i> Đơn hàng đã được xác nhận và đang chuẩn bị.
+                                        </div>
+                                    {% elif order.status == 'shipping' %}
+                                        <div class="alert alert-primary mt-4">
+                                            <i class="fas fa-truck"></i> Đơn hàng đang được giao.
+                                        </div>
+                                    {% elif order.status == 'delivered' %}
+                                        <div class="alert alert-success mt-4">
+                                            <i class="fas fa-check-double"></i> Đơn hàng đã giao thành công.
+                                        </div>
+                                    {% elif order.status == 'cancelled' %}
+                                        <div class="alert alert-danger mt-4">
+                                            <i class="fas fa-times-circle"></i> Đơn hàng đã bị hủy.
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .status-span {
+            padding: 5px 10px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+{% endblock cart %}
